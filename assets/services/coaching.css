@@ -1,0 +1,57 @@
+/* The service headings keep the same CHIERO Sans as the corporate site. */
+@font-face{font-family:"Noto Sans JP";font-weight:400 500;font-style:normal;font-display:swap;src:url(../top/fonts/body-ja.woff2) format("woff2")}
+body.coaching,body.coaching :is(a,p,li,button,small,span,summary,blockquote,div,header,nav,label,legend){font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+body.coaching :is(h1,h2,h3,p,li,blockquote,summary,.text-button,.button){text-wrap:balance;line-break:strict}
+body.coaching :is(.service-header,.service-nav,.service-menu nav,.service-menu summary,.service-menu nav button,.service-official-mobile,.mobile-sticky>span,.mobile-sticky button,.question-tabs button,.footer a,.question-index,.hero-tail a,.voice-grid a,.voice-grid p,.session-timeline b,.session-timeline p,.final-alternative>span,.plan-meta,.person-name span,.human-visual span,.source-note,.text-button,.plan-grid li,.credit-note strong,.booking-summary p,.booking-summary>span,.booking-options label,.faq a){font-size:14px}
+body.coaching :is(.service-brand small,.eyebrow,.footer-bottom small,.mobile-sticky small,.voice-grid small,.booking-summary small,.hero-price small){font-size:12px;letter-spacing:.06em}
+body.coaching .fluid-page-hero :is(.hero-price,.hero-tail){font-size:14px}
+body.coaching .fluid-page-hero .eyebrow{font-size:12px;letter-spacing:.1em}
+body.coaching .fluid-page-hero .hero-detail{max-width:26em;font-size:16px;line-height:1.85;color:#f5f5fc}
+body.coaching .fluid-page-hero .coach-copy .button,body.coaching .button{font-size:16px;min-height:60px}
+body.coaching :is(.feeling-grid p,.method-grid p,.section-heading>p:not(.eyebrow),.question-layout p:not(.eyebrow,.new-question,.old-question),.human-section p:not(.eyebrow,.person-name),.plan-follow p:not(.quote-price),.faq details p,.final-conversation>p:not(.eyebrow),.faq summary){font-size:16px;line-height:1.9}
+body.coaching :is(.question-card .eyebrow,.old-question,.question-index,.method-grid .eyebrow,.voice-grid small,.final-alternative>span){color:#585858}
+body.coaching .session-timeline b{color:#b7001a}
+body.coaching :is(.question-tabs button,.service-menu nav button,.text-button,.voice-grid a,.footer nav a,.service-menu nav a,.faq details a){min-height:44px;display:inline-flex;align-items:center}
+body.coaching .service-menu nav{gap:4px}
+body.coaching .service-note{font-size:14px!important;line-height:1.85}
+body.coaching .question-tabs button{border-radius:24px}
+body.coaching .session-link{margin-top:32px}
+body.coaching .mobile-sticky b{display:inline-block}
+body.coaching .mobile-sticky button{min-height:48px}
+@media(max-width:760px){
+ body.coaching .button{gap:14px;padding-inline:16px}
+ body.coaching .fluid-page-hero .hero-detail{font-size:15px}
+ body.coaching .fluid-page-hero .hero-price{gap:6px}
+ body.coaching .mobile-sticky>span{max-width:145px}
+ body.coaching .mobile-sticky button{padding-inline:10px;white-space:nowrap}
+ body.coaching .service-mobile-actions{gap:12px}
+}
+@media(max-width:370px){
+ body.coaching .service-header{gap:6px}
+ body.coaching .service-mobile-actions{gap:8px}
+ body.coaching .service-official-mobile{gap:2px}
+ body.coaching .plan-grid>article{padding-inline:16px}
+}
+body.coaching :is(.feeling-grid article>span,.possibility-points span,.price>span,.footer>div>p,.booking-next,dialog>p:not(.eyebrow)){font-size:14px}
+body.coaching :is(.section-end,.section-end strong,.possibility-points p,.human-section .person-name){font-size:16px}
+body.coaching .fluid-page-hero .hero-price small{font-size:12px;color:#f4f4f4}
+body.coaching .price>span,body.coaching .hero-price b{white-space:nowrap}
+body.coaching :is(p,li,summary){word-break:auto-phrase}
+body.coaching .hero-tail{padding-bottom:12px}
+body.coaching .hero-tail a{min-height:44px;display:inline-flex;align-items:center}
+body.coaching .hero-price{font-variant-numeric:tabular-nums}
+body.coaching .question-index span{color:#b7001a}
+body.coaching .fluid-page-hero .hero-detail{max-width:32em}
+body.coaching .booking-summary a{display:inline-block}
+body.coaching .booking-next{min-height:60px}
+@media(max-width:960px){
+ body.coaching .fluid-page-hero .fluid-shade{background:linear-gradient(180deg,rgba(6,7,12,.55),rgba(6,7,12,.60) 60%,rgba(6,7,12,.14) 87%,rgba(6,7,12,.70))}
+}
+@media(max-width:390px){
+ body.coaching .fluid-page-hero .hero-detail{font-size:clamp(14px,4vw,15px);letter-spacing:-.025em}
+ body.coaching .button{font-size:15px}
+ body.coaching .question-tabs button{padding-inline:10px}
+}
+/* Jump straight to the selected section on this long page. */
+html:has(body.coaching){scroll-behavior:auto;scroll-padding-block:100px}
+body.coaching .skip:not(:focus){transform:translateY(-100%);top:0}

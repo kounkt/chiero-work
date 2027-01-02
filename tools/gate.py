@@ -47,7 +47,19 @@ def verify():
   for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
    try: json.loads(block)
    except ValueError:errors.append(rel+' invalid JSON-LD')
-  check(s.count('static.cloudflareinsights.com/beacon.min.js')==1,rel+' one analytics beacon')
+  # The lead flow uses a first-party, opt-out-aware event path since de38a0d.
+  # Never introduce duplicate page views or send a page-view event on the privacy policy.
+  lead_pages = {'ai-kit/index.html','ai-kit/privacy/index.html','ai-kit/thanks/index.html','workbook/thanks/index.html'}
+  if rel in lead_pages:
+   check('static.cloudflareinsights.com/beacon.min.js' not in s,rel+' no extra beacon on consent-aware pages')
+   scripts = [urlsplit(a.get('src') or '').path for a in p.attrs('script')]
+   check(scripts.count('/assets/lead/funnel.js')==1,rel+' exactly one lead tracker')
+   js=(ROOT/'assets/lead/funnel.js').read_text()
+   guard="if(navigator.globalPrivacyControl || navigator.doNotTrack==='1')return;"
+   check(guard in js and 0 <= js.find(guard) < js.find("fetch(api+'/events'"),rel+' opt-out before event submission')
+   check("if(!location.pathname.includes('/privacy/'))track('page_view');" in js and js.count("track('page_view')")==1,rel+' no privacy page view')
+  else:
+   check(s.count('static.cloudflareinsights.com/beacon.min.js')==1,rel+' one analytics beacon')
   check('AggregateRating' not in s,rel+' no invented aggregate rating')
  for rel in ['index.html','apply/index.html','advisory/index.html','tokushoho/index.html','ai-prompt.txt','assets/renewal/work-prompt.txt','llms.txt']:
   s=(ROOT/rel).read_text()
